@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>بازی ریاضی پایه سوم با کاغذ و تا | آموزگار: یاسمن معدنی پور</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #e0f5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Fonts (Vazirmatn first for Persian RTL) */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead & Educator Badge */
+    .masthead {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .masthead-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+    }
+
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Prominent Educator Banner */
+    .educator-card {
+      background: var(--secondary-container);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: right;
+      min-width: 260px;
+    }
+    .educator-name {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .educator-role {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    /* Scoreboard & Navigation Bar */
+    .nav-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-high);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 46px;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      padding: var(--space-sm) var(--space-lg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      transform: var(--pop-scale);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .tab-btn:active { transform: scale(0.97); }
+
+    .score-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 54px;
+    }
+    .score-stat {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-stat strong {
+      color: var(--primary);
+      font-size: var(--subhead-size);
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      min-height: 44px;
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: 0 2px 8px rgb(124 82 170 / 0.12);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .chip {
+      min-height: 44px;
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      padding: var(--space-xs) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .chip.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: panelFade var(--dur-long) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: grid;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Per-tab Prominent Teacher Strip */
+    .tab-teacher-strip {
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tab-teacher-text {
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tab-teacher-text strong {
+      color: var(--primary);
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .helper-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Controls row */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Paper Canvas Container */
+    .paper-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 330px;
+      position: relative;
+      gap: var(--space-md);
+    }
+
+    .paper-svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Fraction parts */
+    .frac-cell {
+      fill: var(--surface-container-low);
+      stroke: var(--secondary);
+      stroke-width: 2.5;
+      stroke-dasharray: 7 5;
+      cursor: pointer;
+      transition: fill var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-bounce);
+    }
+    .frac-cell:hover {
+      fill: var(--surface-container-high);
+    }
+    .frac-cell.shaded {
+      fill: var(--primary-container);
+    }
+    .frac-cell.shaded-alt {
+      fill: var(--tertiary-container);
+    }
+
+    .paper-outer-border {
+      fill: none;
+      stroke: var(--on-surface);
+      stroke-width: 3.5;
+      pointer-events: none;
+    }
+
+    .frac-part-label {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 16px;
+      fill: var(--on-surface);
+      pointer-events: none;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    /* Fraction Math Display */
+    .fraction-readout {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .frac-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: 900;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+    }
+    .frac-bar {
+      width: 42px;
+      height: 4px;
+      background: var(--on-surface);
+      border-radius: var(--rounded-full);
+      margin: 4px 0;
+    }
+    .frac-den {
+      color: var(--secondary);
+    }
+
+    /* Equivalent Fractions Visual Strips */
+    .equiv-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .equiv-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .equiv-row.match {
+      background: var(--positive-container);
+    }
+    .equiv-label {
+      font-weight: 800;
+      color: var(--on-surface);
+      text-align: center;
+      font-size: var(--body-size);
+    }
+    .equiv-track {
+      height: 24px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      display: flex;
+      overflow: hidden;
+      border: 2px solid var(--outline-variant);
+    }
+    .equiv-seg {
+      flex: 1;
+      border-left: 1px dashed var(--outline);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .equiv-seg:last-child { border-left: none; }
+    .equiv-seg.filled-pink { background: var(--primary); }
+    .equiv-seg.filled-grape { background: var(--secondary); }
+    .equiv-seg.filled-sky { background: var(--tertiary); }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 52px;
+    }
+    .feedback-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .feedback-success {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .feedback-info {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    /* Progress bar (lollipop pill) */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-track {
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Tab 2: Diagonals & Folds SVG */
+    .poly-paper {
+      fill: var(--tertiary-container);
+      stroke: var(--on-surface);
+      stroke-width: 3;
+      stroke-linejoin: round;
+    }
+    .poly-folded-ghost {
+      fill: var(--primary-container);
+      fill-opacity: 0.65;
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 4;
+      stroke-linejoin: round;
+      transition: all var(--dur-long) var(--ease-out);
+    }
+    .poly-fold-line {
+      stroke: var(--primary);
+      stroke-width: 3.5;
+      stroke-dasharray: 8 5;
+      stroke-linecap: round;
+    }
+    .diag-line {
+      stroke: var(--secondary);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      transition: stroke var(--dur-short) var(--ease-out);
+    }
+    .diag-line.latest {
+      stroke: var(--primary);
+      stroke-width: 4.5;
+    }
+    .vertex-node {
+      fill: var(--surface-container-low);
+      stroke: var(--primary);
+      stroke-width: 3.5;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  fill var(--dur-short) var(--ease-out);
+    }
+    .vertex-node:hover {
+      fill: var(--primary-container);
+    }
+    .vertex-node.selected {
+      fill: var(--primary);
+      stroke: var(--on-surface);
+    }
+    .vertex-label {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 800;
+      fill: var(--on-surface);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .vertex-label.selected {
+      fill: var(--on-primary);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .stat-tile-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .stat-tile-val {
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tab 3: Symmetry Grid & Patterns */
+    .sym-grid-wrap {
+      display: grid;
+      grid-template-columns: repeat(6, 44px);
+      gap: 4px;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 3px solid var(--secondary);
+      position: relative;
+      direction: ltr;
+    }
+    .sym-cell {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      transition: transform var(--dur-micro) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .sym-cell:hover:not(:disabled) {
+      transform: scale(1.06);
+      border-color: var(--primary);
+    }
+    .sym-cell.locked {
+      background: var(--surface-container-high);
+      cursor: default;
+      opacity: 0.72;
+    }
+    .sym-cell.filled-pink {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .sym-cell.filled-grape {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .sym-cell.filled-sky {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .sym-cell.axis-v-right {
+      border-right: 4px dashed var(--primary);
+    }
+    .sym-cell.axis-h-bottom {
+      border-bottom: 4px dashed var(--primary);
+    }
+
+    /* Pattern Strip */
+    .pattern-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      justify-content: center;
+    }
+    .pattern-tile {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pattern-slot {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded);
+      border: 3px dashed var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 900;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Footer / Research Attribution */
+    .research-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container Query for side cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 360px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 900px) {
+      .masthead { grid-template-columns: 1fr; }
+      .nav-shell { grid-template-columns: 1fr; }
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .masthead { padding: var(--space-md); }
+      .tab-bar { border-radius: var(--rounded); }
+      .sym-grid-wrap { grid-template-columns: repeat(6, 40px); }
+      .sym-cell { width: 40px; height: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Persistent Masthead -->
+    <header class="masthead">
+      <div class="masthead-main">
+        <div class="kicker-row">
+          <span class="badge">
+            <i data-lucide="sparkles" width="16" height="16"></i>
+            ریاضی پایه سوم ابتدایی
+          </span>
+          <span class="badge badge-grape">
+            <i data-lucide="origami" width="16" height="16"></i>
+            آموزش با کاغذ و تا (اوریگامی)
+          </span>
+        </div>
+        <h1 class="display">کارگاه شاد <em>کاغذ و تا</em> برای ریاضی سوم</h1>
+        <p class="subtitle">
+          کاغذ را تا بزن، گوشه‌های روبه‌رو را به هم وصل کن و تقارن بساز! هر مفهوم ریاضی را با دست‌ورزی واقعی روی کاغذهای رنگی کشف کن.
+        </p>
+      </div>
+
+      <div class="educator-card" role="note" aria-label="مشخصات آموزگار">
+        <div class="educator-name">
+          <i data-lucide="award" width="22" height="22"></i>
+          <span>آموزگار: یاسمن معدنی پور</span>
+        </div>
+        <div class="educator-role">
+          سرگروه پایه سوم اداره کل آموزش و پرورش استان البرز
+        </div>
+      </div>
+    </header>
+
+    <!-- Multi-page Tab Navigation & Score -->
+    <nav class="nav-shell" aria-label="بخش‌های بازی">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn" id="tab-btn-fractions" role="tab" aria-selected="true" aria-controls="panel-fractions" onclick="switchTab('fractions')">
+          <i data-lucide="pie-chart" width="20" height="20"></i>
+          <span>۱. کسرها و کسرهای مساوی</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-diagonals" role="tab" aria-selected="false" aria-controls="panel-diagonals" onclick="switchTab('diagonals')">
+          <i data-lucide="pentagon" width="20" height="20"></i>
+          <span>۲. قطرها و خطوط تا (ص ۸۴)</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-symmetry" role="tab" aria-selected="false" aria-controls="panel-symmetry" onclick="switchTab('symmetry')">
+          <i data-lucide="flip-horizontal" width="20" height="20"></i>
+          <span>۳. الگوها و خطوط تقارن</span>
+        </button>
+      </div>
+
+      <div class="score-pill">
+        <div class="score-stat" title="ستاره‌های کسب‌شده">
+          <i data-lucide="star" width="20" height="20"></i>
+          <span>ستاره‌ها:</span>
+          <strong id="total-stars-display">۰ از ۱۳</strong>
+        </div>
+        <button type="button" class="btn btn-quiet" id="reset-all-btn" onclick="handleResetAll(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16"></i>
+          <span>شروع دوباره</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== TAB 1: FRACTIONS ==================== -->
+    <section id="panel-fractions" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-fractions">
+      <div class="tab-teacher-strip">
+        <div class="tab-teacher-text">
+          <i data-lucide="graduation-cap" width="18" height="18"></i>
+          <strong>آموزگار: یاسمن معدنی پور</strong>
+          <span>— سرگروه پایه سوم اداره کل آموزش و پرورش استان البرز</span>
+        </div>
+        <span class="badge badge-sky">بخش اول: کسر و کسرهای مساوی با تا زدن کاغذ</span>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Left: Interactive Paper Folding Workbench -->
+        <div class="card">
+          <div class="controls-row" style="justify-content: space-between;">
+            <h2 class="section-title">کاغذ رنگی را تا بزن و رنگ کن</h2>
+            <div class="controls-row">
+              <button type="button" class="chip active" id="shape-square-btn" onclick="setFractionShape('square')">کاغذ مربعی</button>
+              <button type="button" class="chip" id="shape-rect-btn" onclick="setFractionShape('rect')">کاغذ مستطیلی</button>
+            </div>
+          </div>
+
+          <p class="helper-text">
+            ابتدا نوع تا زدن را انتخاب کن، سپس روی قسمت‌های مساوی کاغذ کلیک کن تا رنگ شوند و کسر آن را ببینی.
+          </p>
+
+          <div class="controls-row">
+            <button type="button" class="chip active" id="track-binary-btn" onclick="setFractionTrack('binary')">تا زدن دوتایی (۲، ۴، ۸ قسمت)</button>
+            <button type="button" class="chip" id="track-ternary-btn" onclick="setFractionTrack('ternary')">تا زدن سه‌تایی (۳، ۶ قسمت)</button>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="fold-more-btn" onclick="foldPaperMore()">
+              <i data-lucide="layers" width="18" height="18"></i>
+              <span>تا زدن بیشتر</span>
+            </button>
+            <button type="button" class="btn btn-soft" id="unfold-btn" onclick="unfoldPaper()">
+              <i data-lucide="maximize-2" width="18" height="18"></i>
+              <span>باز کردن کامل (۱ کل)</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="clearFractionShading()">پاک کردن رنگ‌ها</button>
+          </div>
+
+          <div class="paper-stage">
+            <svg id="fraction-svg" class="paper-svg" viewBox="0 0 360 260" role="img" aria-label="کاغذ تاشده برای آموزش کسر"></svg>
+            <div id="fraction-fold-caption" class="badge badge-grape">کاغذ کامل (۱ قسمت از ۱)</div>
+          </div>
+
+          <div class="fraction-readout">
+            <div style="display: flex; align-items: center; gap: var(--space-md);">
+              <div class="frac-stack" aria-live="polite">
+                <span id="frac-num-display">۰</span>
+                <span class="frac-bar"></span>
+                <span id="frac-den-display" class="frac-den">۱</span>
+              </div>
+              <div>
+                <div class="subhead" id="frac-word-display">۰ قسمت از ۱ قسمت مساوی</div>
+                <div class="helper-text" id="frac-equiv-hint">یک یا چند قسمت را رنگ کن تا کسرهای مساوی را کشف کنی!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Equivalent Fractions & Hands-on Game Challenges -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div class="card card-sky">
+            <h3 class="subhead">نوار کشف کسرهای مساوی</h3>
+            <p class="helper-text">
+              هر وقت مقدار رنگ‌شدهٔ کاغذ با کسرهای دیگر برابر شود، نوار سبز روشن می‌شود:
+            </p>
+            <div class="equiv-list" id="equiv-strips"></div>
+          </div>
+
+          <div class="card card-grape">
+            <div class="controls-row" style="justify-content: space-between;">
+              <h3 class="subhead">چالش عملی کسرها</h3>
+              <span class="badge" id="frac-challenge-badge">چالش ۱ از ۵</span>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="frac-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <p id="frac-challenge-prompt" style="font-weight: 700; margin: 0;"></p>
+
+            <div id="frac-challenge-feedback" class="feedback-box feedback-neutral">
+              <i data-lucide="hand" width="18" height="18"></i>
+              <span>کاغذ سمت راست را مطابق خواسته تا بزن و رنگ کن، سپس دکمه بررسی را بزن!</span>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="btn btn-primary" onclick="checkFractionChallenge()">
+                <i data-lucide="check-circle" width="18" height="18"></i>
+                <span>بررسی پاسخ</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="nextFractionChallenge()">
+                <span>چالش بعدی</span>
+                <i data-lucide="arrow-left" width="18" height="18"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DIAGONALS & FOLD LINES (PAGE 84) ==================== -->
+    <section id="panel-diagonals" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-diagonals">
+      <div class="tab-teacher-strip">
+        <div class="tab-teacher-text">
+          <i data-lucide="graduation-cap" width="18" height="18"></i>
+          <strong>آموزگار: یاسمن معدنی پور</strong>
+          <span>— سرگروه پایه سوم اداره کل آموزش و پرورش استان البرز</span>
+        </div>
+        <span class="badge badge-sky">بخش دوم: قطرها و خطوط تا (صفحه ۸۴ کتاب ریاضی سوم)</span>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Left: Interactive Polygon Diagonals & Folding Workbench -->
+        <div class="card">
+          <div class="controls-row" style="justify-content: space-between;">
+            <h2 class="section-title">قطرها و خطوط تا در شکل‌های صفحه ۸۴</h2>
+          </div>
+
+          <p class="helper-text">
+            <strong>قطر</strong> یعنی پاره‌خطی که <strong>دو گوشهٔ روبه‌رو</strong> را به هم وصل می‌کند. شکل را انتخاب کن، دو گوشهٔ روبه‌رو را بزن تا قطر بسازی یا کاغذ را روی خط تا خم کن!
+          </p>
+
+          <div class="controls-row" role="group" aria-label="انتخاب شکل هندسی">
+            <button type="button" class="chip active" id="poly-btn-rectangle" onclick="selectPolygon('rectangle')">مستطیل (۲ قطر)</button>
+            <button type="button" class="chip" id="poly-btn-parallelogram" onclick="selectPolygon('parallelogram')">متوازی‌الاضلاع (۲ قطر)</button>
+            <button type="button" class="chip" id="poly-btn-pentagon" onclick="selectPolygon('pentagon')">پنج‌ضلعی (۵ قطر)</button>
+            <button type="button" class="chip" id="poly-btn-hexagon" onclick="selectPolygon('hexagon')">شش‌ضلعی (۹ قطر)</button>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="mode-draw-diag-btn" onclick="setDiagonalMode('draw')">
+              <i data-lucide="pencil-ruler" width="18" height="18"></i>
+              <span>رسم قطر (وصل گوشه‌ها)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="mode-fold-test-btn" onclick="setDiagonalMode('fold')">
+              <i data-lucide="fold-horizontal" width="18" height="18"></i>
+              <span>آزمایش تا زدن کاغذ</span>
+            </button>
+          </div>
+
+          <div id="diag-fold-controls" class="controls-row" style="display: none;">
+            <span class="helper-text" style="font-weight: 700;">انتخاب خط تا برای آزمایش انطباق:</span>
+            <div id="diag-fold-buttons" class="controls-row"></div>
+          </div>
+
+          <div class="paper-stage">
+            <svg id="diagonal-svg" class="paper-svg" viewBox="0 0 400 320" role="img" aria-label="شکل هندسی برای رسم قطر و آزمایش تا زدن کاغذ"></svg>
+            <div id="diag-stage-feedback" class="feedback-box feedback-info" style="width: 100%;">
+              <i data-lucide="mouse-pointer-click" width="18" height="18"></i>
+              <span>روی یک گوشه (دایره) کلیک کن و سپس گوشهٔ روبه‌روی آن را بزن تا قطر کشیده شود!</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-soft" onclick="showAllDiagonals()">
+              <i data-lucide="eye" width="18" height="18"></i>
+              <span>نمایش همهٔ قطرها</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="clearDiagonals()">پاک کردن قطرها</button>
+          </div>
+        </div>
+
+        <!-- Right: Counting & Textbook Insight + Game -->
+        <div class="card-wrapper" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div class="card card-sky">
+            <h3 class="subhead" id="poly-info-title">یافته‌های مستطیل</h3>
+            <div class="stat-row">
+              <div class="stat-tile">
+                <div class="stat-tile-label">تعداد ضلع و گوشه</div>
+                <div class="stat-tile-val" id="poly-sides-val">۴</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-label">قطرهای پیداشده</div>
+                <div class="stat-tile-val" id="poly-found-val">۰</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-label">کل قطرها</div>
+                <div class="stat-tile-val" id="poly-total-val">۲</div>
+              </div>
+            </div>
+            <p class="helper-text" id="poly-note-text" style="font-weight: 600; color: var(--on-surface);"></p>
+          </div>
+
+          <div class="card card-grape">
+            <div class="controls-row" style="justify-content: space-between;">
+              <h3 class="subhead">چالش شمارش قطرها (ص ۸۴)</h3>
+              <span class="badge" id="diag-challenge-badge">مأموریت ۱ از ۴</span>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="diag-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <p id="diag-challenge-prompt" style="font-weight: 700; margin: 0;"></p>
+            <div id="diag-quiz-options" class="controls-row"></div>
+
+            <div id="diag-challenge-feedback" class="feedback-box feedback-neutral">
+              <i data-lucide="sparkles" width="18" height="18"></i>
+              <span>با دست‌ورزی روی شکل کشف کن و پاسخ درست را بزن!</span>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="btn btn-primary" id="diag-check-btn" onclick="checkDiagonalChallenge()">
+                <i data-lucide="check-circle" width="18" height="18"></i>
+                <span>بررسی مأموریت</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="nextDiagonalChallenge()">
+                <span>مأموریت بعدی</span>
+                <i data-lucide="arrow-left" width="18" height="18"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PATTERNS & SYMMETRY ==================== -->
+    <section id="panel-symmetry" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-symmetry">
+      <div class="tab-teacher-strip">
+        <div class="tab-teacher-text">
+          <i data-lucide="graduation-cap" width="18" height="18"></i>
+          <strong>آموزگار: یاسمن معدنی پور</strong>
+          <span>— سرگروه پایه سوم اداره کل آموزش و پرورش استان البرز</span>
+        </div>
+        <span class="badge badge-sky">بخش سوم: الگوها و خطوط تقارن با کاغذ و تا</span>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Left: Origami Cut & Unfold Symmetry Studio -->
+        <div class="card">
+          <div class="controls-row" style="justify-content: space-between;">
+            <h2 class="section-title">کاغذ را تا بزن، رنگ کن و باز کن!</h2>
+            <div class="controls-row">
+              <button type="button" class="chip active" id="sym-axis-v-btn" onclick="setSymmetryAxis('vertical')">خط تقارن عمودی</button>
+              <button type="button" class="chip" id="sym-axis-h-btn" onclick="setSymmetryAxis('horizontal')">خط تقارن افقی</button>
+              <button type="button" class="chip" id="sym-axis-both-btn" onclick="setSymmetryAxis('both')">۲ خط تقارن</button>
+            </div>
+          </div>
+
+          <p class="helper-text">
+            کاغذ تا شده است! روی خانه‌های روشنِ بخش تاشده کلیک کن تا رنگ شوند، سپس دکمه <strong>«باز کردن کاغذ»</strong> را بزن تا تصویر قرینه را ببینی.
+          </p>
+
+          <div class="controls-row">
+            <span class="helper-text" style="font-weight: 700;">رنگ مهر کاغذی:</span>
+            <button type="button" class="chip active" id="sym-color-pink" onclick="setSymmetryColor('pink')">صورتی</button>
+            <button type="button" class="chip" id="sym-color-grape" onclick="setSymmetryColor('grape')">بنفش</button>
+            <button type="button" class="chip" id="sym-color-sky" onclick="setSymmetryColor('sky')">آبی</button>
+          </div>
+
+          <div class="paper-stage">
+            <div id="sym-grid" class="sym-grid-wrap" role="grid" aria-label="شبکه کاغذ و تا برای ساخت تقارن"></div>
+            <div id="sym-status-badge" class="badge badge-grape">حالت تاشده — فقط یک طرف را طراحی کن</div>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="sym-unfold-btn" onclick="toggleSymmetryUnfold()">
+              <i data-lucide="sparkles" width="18" height="18"></i>
+              <span>باز کردن کاغذ و دیدن تقارن</span>
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="clearSymmetryGrid()">پاک کردن طرح</button>
+          </div>
+        </div>
+
+        <!-- Right: Symmetry Line Tester + Pattern Completion Game -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <!-- Mini Lab: Is this line a line of symmetry? -->
+          <div class="card card-sky">
+            <div class="controls-row" style="justify-content: space-between;">
+              <h3 class="subhead">آزمایش خط تقارن با تا زدن</h3>
+              <span class="badge badge-grape" id="sym-test-badge">شکل ۱ از ۴</span>
+            </div>
+            <p class="helper-text" id="sym-test-question" style="font-weight: 700; color: var(--on-surface);"></p>
+            <div class="paper-stage" style="min-height: 170px; padding: var(--space-md);">
+              <svg id="sym-test-svg" viewBox="0 0 260 150" style="width: 100%; max-width: 260px; height: auto;" aria-hidden="true"></svg>
+            </div>
+            <div class="controls-row">
+              <button type="button" class="btn btn-soft" onclick="answerSymmetryTest(true)">بله، خط تقارن است</button>
+              <button type="button" class="btn btn-soft" onclick="answerSymmetryTest(false)">خیر، خط تقارن نیست</button>
+              <button type="button" class="btn btn-quiet" onclick="nextSymmetryTest()">شکل بعدی</button>
+            </div>
+            <div id="sym-test-feedback" class="feedback-box feedback-neutral">
+              <span>حدس بزن اگر روی خط نقطه‌چین تا بزنیم دو طرف روی هم می‌افتند یا نه!</span>
+            </div>
+          </div>
+
+          <!-- Pattern Challenge -->
+          <div class="card card-grape">
+            <div class="controls-row" style="justify-content: space-between;">
+              <h3 class="subhead">بازی الگوی هندسی کاغذ و تا</h3>
+              <span class="badge" id="pattern-badge">الگوی ۱ از ۴</span>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="pattern-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <p id="pattern-prompt" style="font-weight: 700; margin: 0;"></p>
+            <div id="pattern-strip" class="pattern-strip"></div>
+
+            <div class="controls-row" id="pattern-choices" style="justify-content: center;"></div>
+
+            <div id="pattern-feedback" class="feedback-box feedback-neutral">
+              <i data-lucide="puzzle" width="18" height="18"></i>
+              <span>کدام کاغذِ بریده‌شده جای علامت سؤال (؟) قرار می‌گیرد؟</span>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="btn btn-secondary" onclick="nextPatternChallenge()">
+                <span>الگوی بعدی</span>
+                <i data-lucide="arrow-left" width="18" height="18"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Pedagogical Footer -->
+    <footer class="research-footer">
+      <div>
+        <div style="font-weight: 800; color: var(--on-surface);">
+          طراحی و ارائه آموزشی — <strong>آموزگار: یاسمن معدنی پور</strong> (سرگروه پایه سوم اداره کل آموزش و پرورش استان البرز)
+        </div>
+        <div class="helper-text">
+          برگرفته از یافته‌های پژوهشی آموزش مفاهیم کسر، قطرها، خطوط تا و تقارن با ابزار ملموس کاغذ و تا در دوره ابتدایی (منابع: مجلات رشد آموزش ریاضی و پرتال جامع علوم انسانی).
+        </div>
+      </div>
+      <span class="badge badge-grape">ویژه دانش‌آموزان پایه سوم دبستان</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ================================================================
+       GLOBAL STATE & PERSISTENCE
+    ================================================================ */
+    const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+    function toFa(num) {
+      return String(num).replace(/\d/g, function(d) {
+        return PERSIAN_DIGITS[Number(d)];
+      });
+    }
+
+    const appState = {
+      activeTab: 'fractions',
+      completedChallenges: [],
+      fractions: {
+        shape: 'square',
+        track: 'binary',
+        stepIdx: 0,
+        shaded: [],
+        challengeIdx: 0
+      },
+      diagonals: {
+        shape: 'rectangle',
+        mode: 'draw',
+        selectedVertex: null,
+        drawn: [],
+        activeFoldIdx: 0,
+        foldApplied: false,
+        challengeIdx: 0,
+        quizChoice: null
+      },
+      symmetry: {
+        axis: 'vertical',
+        color: 'pink',
+        cells: {},
+        unfolded: false,
+        testIdx: 0,
+        patternIdx: 0
+      }
+    };
+
+    const TOTAL_CHALLENGES = 13; // 5 fractions + 4 diagonals + 4 patterns
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function updateStarsUI() {
+      const el = document.getElementById('total-stars-display');
+      if (el) {
+        el.textContent = `${toFa(appState.completedChallenges.length)} از ${toFa(TOTAL_CHALLENGES)}`;
+      }
+      updateChallengeProgressBars();
+    }
+
+    function awardChallenge(id) {
+      if (appState.completedChallenges.indexOf(id) === -1) {
+        appState.completedChallenges.push(id);
+        updateStarsUI();
+        saveState();
+      }
+    }
+
+    function updateChallengeProgressBars() {
+      const fDone = appState.completedChallenges.filter(function(c) { return c.indexOf('frac-') === 0; }).length;
+      const dDone = appState.completedChallenges.filter(function(c) { return c.indexOf('diag-') === 0; }).length;
+      const pDone = appState.completedChallenges.filter(function(c) { return c.indexOf('pat-') === 0; }).length;
+
+      const fBar = document.getElementById('frac-progress-bar');
+      if (fBar) fBar.style.width = `${(fDone / 5) * 100}%`;
+
+      const dBar = document.getElementById('diag-progress-bar');
+      if (dBar) dBar.style.width = `${(dDone / 4) * 100}%`;
+
+      const pBar = document.getElementById('pattern-progress-bar');
+      if (pBar) pBar.style.width = `${(pDone / 4) * 100}%`;
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = ['fractions', 'diagonals', 'symmetry'];
+      tabs.forEach(function(t) {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) btn.setAttribute('aria-selected', t === tabName ? 'true' : 'false');
+        if (panel) {
+          if (t === tabName) panel.classList.add('active');
+          else panel.classList.remove('active');
+        }
+      });
+      saveState();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<span>مطمئنی؟ دوباره بزن</span>`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i><span>شروع دوباره</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i><span>شروع دوباره</span>`;
+      appState.completedChallenges = [];
+      appState.fractions = { shape: 'square', track: 'binary', stepIdx: 0, shaded: [], challengeIdx: 0 };
+      appState.diagonals = { shape: 'rectangle', mode: 'draw', selectedVertex: null, drawn: [], activeFoldIdx: 0, foldApplied: false, challengeIdx: 0, quizChoice: null };
+      appState.symmetry = { axis: 'vertical', color: 'pink', cells: {}, unfolded: false, testIdx: 0, patternIdx: 0 };
+      renderAll();
+      saveState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ================================================================
+       TAB 1: FRACTIONS & EQUIVALENT FRACTIONS
+    ================================================================ */
+    const FRAC_TRACKS = {
+      binary: [
+        { cols: 1, rows: 1, label: `۱ کل (بدون تا)` },
+        { cols: 2, rows: 1, label: `۱ تا — ۲ قسمت مساوی (یک‌دوم)` },
+        { cols: 2, rows: 2, label: `۲ تا — ۴ قسمت مساوی (یک‌چهارم)` },
+        { cols: 4, rows: 2, label: `۳ تا — ۸ قسمت مساوی (یک‌هشتم)` }
+      ],
+      ternary: [
+        { cols: 1, rows: 1, label: `۱ کل (بدون تا)` },
+        { cols: 3, rows: 1, label: `تای سه‌تایی — ۳ قسمت مساوی (یک‌سوم)` },
+        { cols: 3, rows: 2, label: `تای بعدی — ۶ قسمت مساوی (یک‌ششم)` }
+      ]
+    };
+
+    const FRAC_CHALLENGES = [
+      {
+        id: 'frac-1',
+        prompt: `کاغذ را به ۲ قسمت مساوی تا بزن و کسر «یک‌دوم» را رنگ کن.`,
+        targetDen: 2,
+        targetNum: 1,
+        requireExactDen: true
+      },
+      {
+        id: 'frac-2',
+        prompt: `کاغذ را به ۴ قسمت مساوی تا بزن و کسری بساز که با «یک‌دوم» مساوی باشد (یعنی دو چهارم).`,
+        targetDen: 4,
+        targetNum: 2,
+        requireExactDen: true
+      },
+      {
+        id: 'frac-3',
+        prompt: `کاغذ را ۸ قسمت مساوی کن و «سه هشتم» آن را رنگ بزن.`,
+        targetDen: 8,
+        targetNum: 3,
+        requireExactDen: true
+      },
+      {
+        id: 'frac-4',
+        prompt: `مسیر سه‌تایی را بزن، کاغذ را ۶ قسمت مساوی کن و کسری مساوی با «یک‌سوم» بساز (دو ششم).`,
+        targetDen: 6,
+        targetNum: 2,
+        requireExactDen: true
+      },
+      {
+        id: 'frac-5',
+        prompt: `کاغذ را به ۸ قسمت مساوی تا بزن و «چهار هشتم» را رنگ کن تا مساوی یک‌دوم شود!`,
+        targetDen: 8,
+        targetNum: 4,
+        requireExactDen: true
+      }
+    ];
+
+    function getCurrentFracConfig() {
+      const list = FRAC_TRACKS[appState.fractions.track] || FRAC_TRACKS.binary;
+      const idx = Math.min(appState.fractions.stepIdx, list.length - 1);
+      return list[idx];
+    }
+
+    function setFractionShape(shape) {
+      appState.fractions.shape = shape;
+      renderFractionLab();
+      saveState();
+    }
+
+    function setFractionTrack(track) {
+      appState.fractions.track = track;
+      appState.fractions.stepIdx = 0;
+      appState.fractions.shaded = [];
+      renderFractionLab();
+      saveState();
+    }
+
+    function foldPaperMore() {
+      const list = FRAC_TRACKS[appState.fractions.track];
+      if (appState.fractions.stepIdx < list.length - 1) {
+        appState.fractions.stepIdx += 1;
+        appState.fractions.shaded = [];
+        renderFractionLab();
+        saveState();
+      }
+    }
+
+    function unfoldPaper() {
+      appState.fractions.stepIdx = 0;
+      appState.fractions.shaded = [];
+      renderFractionLab();
+      saveState();
+    }
+
+    function clearFractionShading() {
+      appState.fractions.shaded = [];
+      renderFractionLab();
+      saveState();
+    }
+
+    function toggleFractionCell(idx) {
+      const pos = appState.fractions.shaded.indexOf(idx);
+      if (pos === -1) appState.fractions.shaded.push(idx);
+      else appState.fractions.shaded.splice(pos, 1);
+      renderFractionLab();
+      saveState();
+    }
+
+    function getPersianFracWord(num, den) {
+      const denWords = {
+        1: 'کل',
+        2: 'دوم',
+        3: 'سوم',
+        4: 'چهارم',
+        6: 'ششم',
+        8: 'هشتم'
+      };
+      if (num === 0) return `۰ قسمت از ${toFa(den)} قسمت مساوی`;
+      if (num === den) return `همهٔ ${toFa(den)} قسمت مساوی (۱ واحد کامل)`;
+      return `${toFa(num)} قسمت از ${toFa(den)} قسمت مساوی (${toFa(num)} ${denWords[den] || ''})`;
+    }
+
+    function renderFractionLab() {
+      const sqBtn = document.getElementById('shape-square-btn');
+      const rectBtn = document.getElementById('shape-rect-btn');
+      if (sqBtn) sqBtn.classList.toggle('active', appState.fractions.shape === 'square');
+      if (rectBtn) rectBtn.classList.toggle('active', appState.fractions.shape === 'rect');
+
+      const binBtn = document.getElementById('track-binary-btn');
+      const terBtn = document.getElementById('track-ternary-btn');
+      if (binBtn) binBtn.classList.toggle('active', appState.fractions.track === 'binary');
+      if (terBtn) terBtn.classList.toggle('active', appState.fractions.track === 'ternary');
+
+      const trackList = FRAC_TRACKS[appState.fractions.track];
+      const foldBtn = document.getElementById('fold-more-btn');
+      if (foldBtn) foldBtn.disabled = appState.fractions.stepIdx >= trackList.length - 1;
+
+      const cfg = getCurrentFracConfig();
+      const total = cfg.cols * cfg.rows;
+      const cap = document.getElementById('fraction-fold-caption');
+      if (cap) cap.textContent = cfg.label;
+
+      const svg = document.getElementById('fraction-svg');
+      if (svg) {
+        const w = appState.fractions.shape === 'square' ? 220 : 320;
+        const h = appState.fractions.shape === 'square' ? 220 : 190;
+        const x0 = (360 - w) / 2;
+        const y0 = (260 - h) / 2;
+        const cellW = w / cfg.cols;
+        const cellH = h / cfg.rows;
+
+        let html = '';
+        let cellIdx = 0;
+        for (let r = 0; r < cfg.rows; r++) {
+          for (let c = 0; c < cfg.cols; c++) {
+            const cx = x0 + c * cellW;
+            const cy = y0 + r * cellH;
+            const isShaded = appState.fractions.shaded.indexOf(cellIdx) !== -1;
+            const cls = isShaded ? 'frac-cell shaded' : 'frac-cell';
+            const partText = total === 1 ? `۱` : `${toFa(1)}/${toFa(total)}`;
+            html += `<rect class="${cls}" x="${cx}" y="${cy}" width="${cellW}" height="${cellH}" rx="4" tabindex="0" role="button" aria-label="قسمت ${toFa(cellIdx + 1)} از ${toFa(total)}" onclick="toggleFractionCell(${cellIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFractionCell(${cellIdx});}"></rect>`;
+            html += `<text class="frac-part-label" x="${cx + cellW / 2}" y="${cy + cellH / 2}">${partText}</text>`;
+            cellIdx++;
+          }
+        }
+        html += `<rect class="paper-outer-border" x="${x0}" y="${y0}" width="${w}" height="${h}" rx="10"></rect>`;
+        svg.innerHTML = html;
+      }
+
+      const shadedCount = appState.fractions.shaded.filter(function(i) { return i < total; }).length;
+      const numEl = document.getElementById('frac-num-display');
+      const denEl = document.getElementById('frac-den-display');
+      const wordEl = document.getElementById('frac-word-display');
+      const hintEl = document.getElementById('frac-equiv-hint');
+
+      if (numEl) numEl.textContent = toFa(shadedCount);
+      if (denEl) denEl.textContent = toFa(total);
+      if (wordEl) wordEl.textContent = getPersianFracWord(shadedCount, total);
+
+      const ratio = shadedCount / total;
+      if (hintEl) {
+        if (shadedCount === 0) {
+          hintEl.textContent = `روی قسمت‌های کاغذ بزن تا رنگ شوند!`;
+        } else if (Math.abs(ratio - 0.5) < 0.001) {
+          hintEl.textContent = `آفرین! این کسر دقیقاً نصف کاغذ است: ۱/۲ = ۲/۴ = ۳/۶ = ۴/۸`;
+        } else if (Math.abs(ratio - 0.25) < 0.001) {
+          hintEl.textContent = `این مقدار برابر یک‌چهارم است: ۱/۴ = ۲/۸`;
+        } else if (Math.abs(ratio - 0.75) < 0.001) {
+          hintEl.textContent = `این مقدار برابر سه‌چهارم است: ۳/۴ = ۶/۸`;
+        } else if (Math.abs(ratio - 1 / 3) < 0.001) {
+          hintEl.textContent = `این مقدار برابر یک‌سوم است: ۱/۳ = ۲/۶`;
+        } else if (Math.abs(ratio - 2 / 3) < 0.001) {
+          hintEl.textContent = `این مقدار برابر دوسوم است: ۲/۳ = ۴/۶`;
+        } else if (ratio === 1) {
+          hintEl.textContent = `تمام کاغذ رنگ شد! ${toFa(total)}/${toFa(total)} = ۱ واحد کامل`;
+        } else {
+          hintEl.textContent = `عالی! حالا ببین این کسر چه مقدار از کاغذ را پر کرده است.`;
+        }
+      }
+
+      renderEquivStrips(ratio, shadedCount > 0);
+      renderFractionChallenge();
+    }
+
+    function renderEquivStrips(activeRatio, hasSelection) {
+      const container = document.getElementById('equiv-strips');
+      if (!container) return;
+
+      const models = appState.fractions.track === 'binary'
+        ? [
+            { num: 1, den: 2, cls: 'filled-pink' },
+            { num: 2, den: 4, cls: 'filled-grape' },
+            { num: 4, den: 8, cls: 'filled-sky' }
+          ]
+        : [
+            { num: 1, den: 3, cls: 'filled-pink' },
+            { num: 2, den: 6, cls: 'filled-grape' }
+          ];
+
+      let html = '';
+      models.forEach(function(m) {
+        const targetRatio = hasSelection ? activeRatio : (appState.fractions.track === 'binary' ? 0.5 : 1 / 3);
+        const litCount = Math.round(targetRatio * m.den);
+        const exactMatch = hasSelection && Math.abs(litCount / m.den - activeRatio) < 0.001 && litCount > 0;
+        html += `<div class="equiv-row ${exactMatch ? 'match' : ''}">`;
+        html += `<div class="equiv-label">${toFa(litCount)}/${toFa(m.den)}</div>`;
+        html += `<div class="equiv-track">`;
+        for (let i = 0; i < m.den; i++) {
+          html += `<div class="equiv-seg ${i < litCount ? m.cls : ''}"></div>`;
+        }
+        html += `</div></div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderFractionChallenge() {
+      const idx = appState.fractions.challengeIdx % FRAC_CHALLENGES.length;
+      const ch = FRAC_CHALLENGES[idx];
+      const badge = document.getElementById('frac-challenge-badge');
+      const prompt = document.getElementById('frac-challenge-prompt');
+      if (badge) badge.textContent = `چالش ${toFa(idx + 1)} از ${toFa(FRAC_CHALLENGES.length)}`;
+      if (prompt) prompt.textContent = ch.prompt;
+    }
+
+    function checkFractionChallenge() {
+      const idx = appState.fractions.challengeIdx % FRAC_CHALLENGES.length;
+      const ch = FRAC_CHALLENGES[idx];
+      const cfg = getCurrentFracConfig();
+      const total = cfg.cols * cfg.rows;
+      const shadedCount = appState.fractions.shaded.filter(function(i) { return i < total; }).length;
+      const fb = document.getElementById('frac-challenge-feedback');
+      if (!fb) return;
+
+      if (total === ch.targetDen && shadedCount === ch.targetNum) {
+        awardChallenge(ch.id);
+        fb.className = 'feedback-box feedback-success';
+        fb.innerHTML = `<span>آفرین! کسر ${toFa(shadedCount)}/${toFa(total)} را کاملاً درست ساختی و یک ستاره گرفتی!</span>`;
+      } else if (total !== ch.targetDen) {
+        fb.className = 'feedback-box feedback-error';
+        fb.innerHTML = `<span>الان کاغذ ${toFa(total)} قسمت دارد. برای این چالش کاغذ را به ${toFa(ch.targetDen)} قسمت مساوی تا بزن!</span>`;
+      } else {
+        fb.className = 'feedback-box feedback-error';
+        fb.innerHTML = `<span>تعداد قسمت‌های کاغذ درست است (${toFa(total)} قسمت)، اما باید ${toFa(ch.targetNum)} قسمت را رنگ کنی (الان ${toFa(shadedCount)} قسمت رنگ شده).</span>`;
+      }
+    }
+
+    function nextFractionChallenge() {
+      appState.fractions.challengeIdx = (appState.fractions.challengeIdx + 1) % FRAC_CHALLENGES.length;
+      const fb = document.getElementById('frac-challenge-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-neutral';
+        fb.innerHTML = `<span>چالش جدید آماده است! کاغذ را تا بزن و رنگ کن.</span>`;
+      }
+      renderFractionChallenge();
+      saveState();
+    }
+
+    /* ================================================================
+       TAB 2: DIAGONALS & FOLD LINES (PAGE 84)
+    ================================================================ */
+    const POLYGONS = {
+      rectangle: {
+        name: `مستطیل`,
+        sides: 4,
+        totalDiags: 2,
+        vertices: [
+          { x: 75, y: 75 },
+          { x: 325, y: 75 },
+          { x: 325, y: 245 },
+          { x: 75, y: 245 }
+        ],
+        diags: [[0, 2], [1, 3]],
+        folds: [
+          { label: `تا روی قطر`, p1: { x: 75, y: 75 }, p2: { x: 325, y: 245 }, sideIndices: [0, 1, 2], isSym: false, msg: `وقتی مستطیل را روی قطر تا می‌زنیم، دو گوشهٔ دیگر دقیقاً روی هم نمی‌افتند! پس قطر مستطیل خط تقارن نیست.` },
+          { label: `تا از وسط (خط تقارن عمودی)`, p1: { x: 200, y: 75 }, p2: { x: 200, y: 245 }, sideIndices: [0, 3], halfPoly: [{x:200,y:75},{x:75,y:75},{x:75,y:245},{x:200,y:245}], isSym: true, msg: `آفرین! وقتی مستطیل را از وسط ضلع‌ها تا می‌زنیم، دو نیمه کاملاً روی هم منطبق می‌شوند (خط تقارن).` }
+        ],
+        note: `مستطیل ۲ قطر دارد که دو گوشهٔ روبه‌رو را وصل می‌کنند. دقت کن: اگر کاغذ مستطیل را روی قطر تا بزنیم، دو بخش کاملاً روی هم نمی‌افتند؛ ولی از وسط ضلع‌ها ۲ خط تقارن دارد.`
+      },
+      parallelogram: {
+        name: `متوازی‌الاضلاع`,
+        sides: 4,
+        totalDiags: 2,
+        vertices: [
+          { x: 115, y: 75 },
+          { x: 345, y: 75 },
+          { x: 285, y: 245 },
+          { x: 55, y: 245 }
+        ],
+        diags: [[0, 2], [1, 3]],
+        folds: [
+          { label: `تا روی قطر کوچک`, p1: { x: 115, y: 75 }, p2: { x: 285, y: 245 }, halfPoly: [{x:115,y:75},{x:345,y:75},{x:285,y:245}], isSym: false, msg: `ببین! کاغذ روی قطر تا خورد اما دو بخش روی هم نیفتادند. متوازی‌الاضلاع ۲ قطر دارد ولی خط تقارن ندارد.` },
+          { label: `تا روی قطر بزرگ`, p1: { x: 345, y: 75 }, p2: { x: 55, y: 245 }, halfPoly: [{x:115,y:75},{x:345,y:75},{x:55,y:245}], isSym: false, msg: `روی قطر بزرگ هم دو گوشهٔ دیگر روی هم منطبق نمی‌شوند! یعنی قطر متوازی‌الاضلاع خط تقارن نیست.` }
+        ],
+        note: `متوازی‌الاضلاع دقیقاً ۲ قطر دارد. اگر کاغذ متوازی‌الاضلاع را از هر جهتی (حتی روی قطرها) تا بزنیم، دو نیمه‌اش کاملاً روی هم منطبق نمی‌شوند.`
+      },
+      pentagon: {
+        name: `پنج‌ضلعی`,
+        sides: 5,
+        totalDiags: 5,
+        vertices: (function() {
+          const pts = [];
+          for (let i = 0; i < 5; i++) {
+            const ang = (-90 + i * 72) * Math.PI / 180;
+            pts.push({ x: Math.round(200 + 112 * Math.cos(ang)), y: Math.round(168 + 112 * Math.sin(ang)) });
+          }
+          return pts;
+        })(),
+        diags: [[0, 2], [0, 3], [1, 3], [1, 4], [2, 4]],
+        folds: [
+          { label: `تا روی خط تقارن (گوشه به ضلع روبه‌رو)`, p1: { x: 200, y: 56 }, p2: { x: 200, y: 259 }, halfPoly: [{x:200,y:56},{x:93,y:133},{x:134,y:259},{x:200,y:259}], isSym: true, msg: `فوق‌العاده! پنج‌ضلعی منتظم ۵ خط تقارن دارد که از هر گوشه به وسط ضلع روبه‌رو می‌رود و دو نیمه را روی هم می‌اندازد.` },
+          { label: `تا روی یک قطر`, p1: { x: 93, y: 133 }, p2: { x: 307, y: 133 }, halfPoly: [{x:200,y:56},{x:307,y:133},{x:93,y:133}], isSym: false, msg: `این خط یک قطر پنج‌ضلعی است، اما وقتی کاغذ را رویش تا می‌زنیم دو بخش هم‌اندازه نیستند و روی هم نمی‌افتند!` }
+        ],
+        note: `در پنج‌ضلعی از هر گوشه به ۲ گوشهٔ روبه‌رو قطر کشیده می‌شود و در کل ۵ قطر دارد که داخل آن یک ستارهٔ زیبا می‌سازند.`
+      },
+      hexagon: {
+        name: `شش‌ضلعی`,
+        sides: 6,
+        totalDiags: 9,
+        vertices: (function() {
+          const pts = [];
+          for (let i = 0; i < 6; i++) {
+            const ang = (i * 60) * Math.PI / 180;
+            pts.push({ x: Math.round(200 + 115 * Math.cos(ang)), y: Math.round(160 + 115 * Math.sin(ang)) });
+          }
+          return pts;
+        })(),
+        diags: [[0,2],[0,3],[0,4],[1,3],[1,4],[1,5],[2,4],[2,5],[3,5]],
+        folds: [
+          { label: `تا روی قطر بزرگ (گذرنده از مرکز)`, p1: { x: 315, y: 160 }, p2: { x: 85, y: 160 }, halfPoly: [{x:315,y:160},{x:258,y:260},{x:143,y:260},{x:85,y:160}], isSym: true, msg: `بله! ۳ قطر بزرگ شش‌ضلعی منتظم هم قطر هستند و هم خط تقارن کاغذ؛ دو نیمه دقیقاً روی هم می‌افتند!` },
+          { label: `تا روی قطر کوتاه`, p1: { x: 315, y: 160 }, p2: { x: 143, y: 260 }, halfPoly: [{x:315,y:160},{x:258,y:260},{x:143,y:260}], isSym: false, msg: `این قطر کوتاه فقط یک گوشه را جدا می‌کند؛ پس قطر هست ولی خط تقارن نیست!` }
+        ],
+        note: `در شش‌ضلعی از هر گوشه ۳ قطر رسم می‌شود و در مجموع ۹ قطر دارد (۳ قطر بزرگ + ۶ قطر کوتاه).`
+      }
+    };
+
+    const DIAG_CHALLENGES = [
+      {
+        id: 'diag-1',
+        type: 'build',
+        shape: 'rectangle',
+        prompt: `شکل «مستطیل» را انتخاب کن و هر ۲ قطر آن را با وصل کردن گوشه‌های روبه‌رو بکش!`,
+        targetCount: 2
+      },
+      {
+        id: 'diag-2',
+        type: 'build',
+        shape: 'pentagon',
+        prompt: `روی شکل «پنج‌ضلعی»، همهٔ ۵ قطر آن را بکش تا ستارهٔ داخل آن کامل شود!`,
+        targetCount: 5
+      },
+      {
+        id: 'diag-3',
+        type: 'quiz',
+        shape: 'hexagon',
+        prompt: `در کتاب ریاضی صفحه ۸۴، یک «شش‌ضلعی» چند قطر دارد؟ (می‌توانی روی شکل بشماری یا دکمه نمایش همه قطرها را بزنی)`,
+        options: [
+          { label: `۲ قطر`, val: 2 },
+          { label: `۵ قطر`, val: 5 },
+          { label: `۹ قطر`, val: 9 },
+          { label: `۶ قطر`, val: 6 }
+        ],
+        correctVal: 9
+      },
+      {
+        id: 'diag-4',
+        type: 'quiz',
+        shape: 'parallelogram',
+        prompt: `کدام جمله دربارهٔ «متوازی‌الاضلاع» درست است؟`,
+        options: [
+          { label: `۲ قطر دارد و قطرهایش خط تقارن هستند`, val: 'a' },
+          { label: `۲ قطر دارد ولی با تا زدن روی قطر، دو نیمه روی هم نمی‌افتند`, val: 'b' },
+          { label: `۵ قطر دارد`, val: 'c' }
+        ],
+        correctVal: 'b'
+      }
+    ];
+
+    function reflectPointAcrossLine(p, a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return p;
+      const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq;
+      const fx = a.x + t * dx;
+      const fy = a.y + t * dy;
+      return { x: Math.round(2 * fx - p.x), y: Math.round(2 * fy - p.y) };
+    }
+
+    function selectPolygon(shapeKey) {
+      appState.diagonals.shape = shapeKey;
+      appState.diagonals.selectedVertex = null;
+      appState.diagonals.drawn = [];
+      appState.diagonals.activeFoldIdx = 0;
+      appState.diagonals.foldApplied = false;
+      const fb = document.getElementById('diag-stage-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-info';
+        fb.innerHTML = `<span>شکل ${POLYGONS[shapeKey].name} انتخاب شد! دو گوشهٔ روبه‌رو را بزن تا قطر بسازی.</span>`;
+      }
+      renderDiagonalWorkbench();
+      saveState();
+    }
+
+    function setDiagonalMode(mode) {
+      appState.diagonals.mode = mode;
+      appState.diagonals.selectedVertex = null;
+      appState.diagonals.foldApplied = mode === 'fold';
+      renderDiagonalWorkbench();
+      saveState();
+    }
+
+    function selectFoldTest(idx) {
+      appState.diagonals.activeFoldIdx = idx;
+      appState.diagonals.foldApplied = true;
+      renderDiagonalWorkbench();
+      saveState();
+    }
+
+    function isAdjacent(a, b, n) {
+      const diff = Math.abs(a - b);
+      return diff === 1 || diff === n - 1;
+    }
+
+    function diagKey(a, b) {
+      return a < b ? `${a}-${b}` : `${b}-${a}`;
+    }
+
+    function clickPolygonVertex(idx) {
+      if (appState.diagonals.mode !== 'draw') {
+        setDiagonalMode('draw');
+      }
+      const poly = POLYGONS[appState.diagonals.shape];
+      const fb = document.getElementById('diag-stage-feedback');
+
+      if (appState.diagonals.selectedVertex === null) {
+        appState.diagonals.selectedVertex = idx;
+        if (fb) {
+          fb.className = 'feedback-box feedback-info';
+          fb.innerHTML = `<span>گوشهٔ ${toFa(idx + 1)} انتخاب شد. حالا روی یکی از گوشه‌های <strong>روبه‌رو</strong> بزن!</span>`;
+        }
+        renderDiagonalWorkbench();
+        return;
+      }
+
+      const first = appState.diagonals.selectedVertex;
+      appState.diagonals.selectedVertex = null;
+
+      if (first === idx) {
+        if (fb) {
+          fb.className = 'feedback-box feedback-neutral';
+          fb.innerHTML = `<span>یک گوشهٔ دیگر را انتخاب کن.</span>`;
+        }
+        renderDiagonalWorkbench();
+        return;
+      }
+
+      if (isAdjacent(first, idx, poly.sides)) {
+        if (fb) {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<span>گوشهٔ ${toFa(first + 1)} و ${toFa(idx + 1)} کنار هم هستند و خط بینشان <strong>ضلع</strong> است، نه قطر! گوشهٔ روبه‌رو را بزن.</span>`;
+        }
+        renderDiagonalWorkbench();
+        return;
+      }
+
+      const key = diagKey(first, idx);
+      if (appState.diagonals.drawn.indexOf(key) !== -1) {
+        if (fb) {
+          fb.className = 'feedback-box feedback-neutral';
+          fb.innerHTML = `<span>این قطر را قبلاً کشیده‌ای! گوشه‌های دیگری را امتحان کن.</span>`;
+        }
+      } else {
+        appState.diagonals.drawn.push(key);
+        if (appState.diagonals.drawn.length === poly.totalDiags) {
+          if (fb) {
+            fb.className = 'feedback-box feedback-success';
+            fb.innerHTML = `<span>آفرین! هر ${toFa(poly.totalDiags)} قطرِ ${poly.name} را پیدا کردی!</span>`;
+          }
+        } else {
+          if (fb) {
+            fb.className = 'feedback-box feedback-success';
+            fb.innerHTML = `<span>عالی! یک قطر بین گوشهٔ ${toFa(first + 1)} و ${toFa(idx + 1)} کشیده شد (${toFa(appState.diagonals.drawn.length)} از ${toFa(poly.totalDiags)}).</span>`;
+          }
+        }
+      }
+
+      renderDiagonalWorkbench();
+      saveState();
+    }
+
+    function showAllDiagonals() {
+      const poly = POLYGONS[appState.diagonals.shape];
+      appState.diagonals.mode = 'draw';
+      appState.diagonals.drawn = poly.diags.map(function(pair) {
+        return diagKey(pair[0], pair[1]);
+      });
+      const fb = document.getElementById('diag-stage-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-info';
+        fb.innerHTML = `<span>همهٔ ${toFa(poly.totalDiags)} قطر ${poly.name} نمایش داده شد.</span>`;
+      }
+      renderDiagonalWorkbench();
+      saveState();
+    }
+
+    function clearDiagonals() {
+      appState.diagonals.drawn = [];
+      appState.diagonals.selectedVertex = null;
+      const fb = document.getElementById('diag-stage-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-neutral';
+        fb.innerHTML = `<span>قطرها پاک شدند. دوباره با وصل کردن گوشه‌های روبه‌رو امتحان کن!</span>`;
+      }
+      renderDiagonalWorkbench();
+      saveState();
+    }
+
+    function renderDiagonalWorkbench() {
+      const polyKeys = ['rectangle', 'parallelogram', 'pentagon', 'hexagon'];
+      polyKeys.forEach(function(k) {
+        const b = document.getElementById(`poly-btn-${k}`);
+        if (b) b.classList.toggle('active', appState.diagonals.shape === k);
+      });
+
+      const drawBtn = document.getElementById('mode-draw-diag-btn');
+      const foldBtn = document.getElementById('mode-fold-test-btn');
+      if (drawBtn) {
+        drawBtn.className = appState.diagonals.mode === 'draw' ? 'btn btn-primary' : 'btn btn-soft';
+      }
+      if (foldBtn) {
+        foldBtn.className = appState.diagonals.mode === 'fold' ? 'btn btn-secondary' : 'btn btn-soft';
+      }
+
+      const poly = POLYGONS[appState.diagonals.shape];
+      const foldCtrl = document.getElementById('diag-fold-controls');
+      const foldBtns = document.getElementById('diag-fold-buttons');
+      if (foldCtrl && foldBtns) {
+        if (appState.diagonals.mode === 'fold') {
+          foldCtrl.style.display = 'flex';
+          let fbHtml = '';
+          poly.folds.forEach(function(f, i) {
+            const act = i === appState.diagonals.activeFoldIdx ? 'active' : '';
+            fbHtml += `<button type="button" class="chip ${act}" onclick="selectFoldTest(${i})">${f.label}</button>`;
+          });
+          foldBtns.innerHTML = fbHtml;
+        } else {
+          foldCtrl.style.display = 'none';
+        }
+      }
+
+      const svg = document.getElementById('diagonal-svg');
+      if (svg) {
+        const ptsStr = poly.vertices.map(function(p) { return `${p.x},${p.y}`; }).join(' ');
+        let svgHtml = `<polygon class="poly-paper" points="${ptsStr}"></polygon>`;
+
+        if (appState.diagonals.mode === 'draw') {
+          appState.diagonals.drawn.forEach(function(key, idx) {
+            const parts = key.split('-').map(Number);
+            const p1 = poly.vertices[parts[0]];
+            const p2 = poly.vertices[parts[1]];
+            const isLatest = idx === appState.diagonals.drawn.length - 1;
+            svgHtml += `<line class="diag-line ${isLatest ? 'latest' : ''}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"></line>`;
+          });
+
+          poly.vertices.forEach(function(p, idx) {
+            const sel = appState.diagonals.selectedVertex === idx;
+            svgHtml += `<circle class="vertex-node ${sel ? 'selected' : ''}" cx="${p.x}" cy="${p.y}" r="16" tabindex="0" role="button" aria-label="گوشه ${toFa(idx + 1)}" onclick="clickPolygonVertex(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();clickPolygonVertex(${idx});}"></circle>`;
+            svgHtml += `<text class="vertex-label ${sel ? 'selected' : ''}" x="${p.x}" y="${p.y}">${toFa(idx + 1)}</text>`;
+          });
+        } else {
+          const foldCfg = poly.folds[appState.diagonals.activeFoldIdx] || poly.folds[0];
+          const sourcePts = foldCfg.halfPoly || foldCfg.sideIndices.map(function(i) { return poly.vertices[i]; });
+          const reflected = sourcePts.map(function(p) {
+            return reflectPointAcrossLine(p, foldCfg.p1, foldCfg.p2);
+          });
+          const refStr = reflected.map(function(p) { return `${p.x},${p.y}`; }).join(' ');
+          svgHtml += `<polygon class="poly-folded-ghost" points="${refStr}"></polygon>`;
+          svgHtml += `<line class="poly-fold-line" x1="${foldCfg.p1.x}" y1="${foldCfg.p1.y}" x2="${foldCfg.p2.x}" y2="${foldCfg.p2.y}"></line>`;
+
+          const fb = document.getElementById('diag-stage-feedback');
+          if (fb) {
+            fb.className = foldCfg.isSym ? 'feedback-box feedback-success' : 'feedback-box feedback-info';
+            fb.innerHTML = `<span>${foldCfg.msg}</span>`;
+          }
+        }
+
+        svg.innerHTML = svgHtml;
+      }
+
+      const titleEl = document.getElementById('poly-info-title');
+      const sidesEl = document.getElementById('poly-sides-val');
+      const foundEl = document.getElementById('poly-found-val');
+      const totalEl = document.getElementById('poly-total-val');
+      const noteEl = document.getElementById('poly-note-text');
+
+      if (titleEl) titleEl.textContent = `یافته‌های ${poly.name}`;
+      if (sidesEl) sidesEl.textContent = toFa(poly.sides);
+      if (foundEl) foundEl.textContent = toFa(appState.diagonals.drawn.length);
+      if (totalEl) totalEl.textContent = toFa(poly.totalDiags);
+      if (noteEl) noteEl.textContent = poly.note;
+
+      renderDiagonalChallenge();
+    }
+
+    function renderDiagonalChallenge() {
+      const idx = appState.diagonals.challengeIdx % DIAG_CHALLENGES.length;
+      const ch = DIAG_CHALLENGES[idx];
+      const badge = document.getElementById('diag-challenge-badge');
+      const prompt = document.getElementById('diag-challenge-prompt');
+      const optsEl = document.getElementById('diag-quiz-options');
+
+      if (badge) badge.textContent = `مأموریت ${toFa(idx + 1)} از ${toFa(DIAG_CHALLENGES.length)}`;
+      if (prompt) prompt.textContent = ch.prompt;
+
+      if (optsEl) {
+        if (ch.type === 'quiz') {
+          let html = '';
+          ch.options.forEach(function(opt) {
+            const act = appState.diagonals.quizChoice === opt.val ? 'active' : '';
+            const valArg = typeof opt.val === 'string' ? `'${opt.val}'` : opt.val;
+            html += `<button type="button" class="chip ${act}" onclick="selectDiagQuizOption(${valArg})">${opt.label}</button>`;
+          });
+          optsEl.innerHTML = html;
+        } else {
+          optsEl.innerHTML = '';
+        }
+      }
+    }
+
+    function selectDiagQuizOption(val) {
+      appState.diagonals.quizChoice = val;
+      renderDiagonalChallenge();
+    }
+
+    function checkDiagonalChallenge() {
+      const idx = appState.diagonals.challengeIdx % DIAG_CHALLENGES.length;
+      const ch = DIAG_CHALLENGES[idx];
+      const fb = document.getElementById('diag-challenge-feedback');
+      if (!fb) return;
+
+      if (ch.type === 'build') {
+        if (appState.diagonals.shape !== ch.shape) {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<span>ابتدا شکل «${POLYGONS[ch.shape].name}» را انتخاب کن و قطرهایش را بکش!</span>`;
+          return;
+        }
+        if (appState.diagonals.drawn.length === ch.targetCount) {
+          awardChallenge(ch.id);
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<span>آفرین! تمام ${toFa(ch.targetCount)} قطرِ ${POLYGONS[ch.shape].name} را درست پیدا کردی و ستاره گرفتی!</span>`;
+        } else {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<span>تا الان ${toFa(appState.diagonals.drawn.length)} قطر کشیده‌ای؛ باید همهٔ ${toFa(ch.targetCount)} قطر را رسم کنی.</span>`;
+        }
+      } else {
+        if (appState.diagonals.quizChoice === null) {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<span>لطفاً یکی از گزینه‌ها را انتخاب کن!</span>`;
+          return;
+        }
+        if (appState.diagonals.quizChoice === ch.correctVal) {
+          awardChallenge(ch.id);
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<span>درست گفتی! یک ستاره به امتیازهایت اضافه شد!</span>`;
+        } else {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<span>دوباره روی کاغذ آزمایش کن و پاسخ درست را پیدا کن!</span>`;
+        }
+      }
+    }
+
+    function nextDiagonalChallenge() {
+      appState.diagonals.challengeIdx = (appState.diagonals.challengeIdx + 1) % DIAG_CHALLENGES.length;
+      appState.diagonals.quizChoice = null;
+      const fb = document.getElementById('diag-challenge-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-neutral';
+        fb.innerHTML = `<span>مأموریت جدید آماده است!</span>`;
+      }
+      renderDiagonalChallenge();
+      saveState();
+    }
+
+    /* ================================================================
+       TAB 3: PATTERNS & SYMMETRY
+    ================================================================ */
+    const SYM_TESTS = [
+      {
+        name: `مربع با خط تا از وسط`,
+        question: `آیا این خط عمودی وسطِ مربع، خط تقارن است؟`,
+        isSym: true,
+        svg: `<rect x="75" y="20" width="110" height="110" rx="8" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="3"></rect><line x1="130" y1="10" x2="130" y2="140" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="7 5"></line>`
+      },
+      {
+        name: `مستطیل با خط تا روی قطر`,
+        question: `اگر مستطیل را روی قطرِ نقطه‌چین تا بزنیم، آیا خط تقارن است؟`,
+        isSym: false,
+        svg: `<rect x="45" y="30" width="170" height="90" rx="6" fill="var(--secondary-container)" stroke="var(--on-surface)" stroke-width="3"></rect><line x1="45" y1="30" x2="215" y2="120" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="7 5"></line>`
+      },
+      {
+        name: `پروانه کاغذی`,
+        question: `آیا خط وسطِ این پروانه کاغذی، خط تقارن است؟`,
+        isSym: true,
+        svg: `<path d="M130,75 C90,20 40,35 60,75 C40,115 90,130 130,75 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"></path><path d="M130,75 C170,20 220,35 200,75 C220,115 170,130 130,75 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"></path><line x1="130" y1="15" x2="130" y2="135" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="7 5"></line>`
+      },
+      {
+        name: `متوازی‌الاضلاع`,
+        question: `آیا این خط نقطه‌چین در متوازی‌الاضلاع، خط تقارن است؟`,
+        isSym: false,
+        svg: `<polygon points="80,30 205,30 175,120 50,120" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="3"></polygon><line x1="127" y1="15" x2="127" y2="135" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="7 5"></line>`
+      }
+    ];
+
+    const PATTERN_CHALLENGES = [
+      {
+        id: 'pat-1',
+        prompt: `الگوی رنگی و شکلی زیر را کامل کن:`,
+        seq: ['pink-circle', 'grape-square', 'pink-circle', 'grape-square', 'pink-circle', null],
+        choices: ['grape-square', 'sky-triangle', 'pink-circle'],
+        answer: 'grape-square'
+      },
+      {
+        id: 'pat-2',
+        prompt: `این الگوی سه‌تایی را دنبال کن و جای خالی را پر کن:`,
+        seq: ['sky-triangle', 'pink-circle', 'grape-square', 'sky-triangle', 'pink-circle', null],
+        choices: ['pink-circle', 'grape-square', 'sky-triangle'],
+        answer: 'grape-square'
+      },
+      {
+        id: 'pat-3',
+        prompt: `به ترتیب شکل‌ها دقت کن! جای علامت سؤال کدام است؟`,
+        seq: ['pink-diamond', 'pink-diamond', 'sky-star', 'pink-diamond', 'pink-diamond', null],
+        choices: ['sky-star', 'pink-diamond', 'grape-square'],
+        answer: 'sky-star'
+      },
+      {
+        id: 'pat-4',
+        prompt: `آخرین الگو: چرخهٔ ۴تایی کاغذهای تاشده را کامل کن!`,
+        seq: ['grape-square', 'sky-triangle', 'pink-diamond', 'pink-circle', 'grape-square', null],
+        choices: ['pink-circle', 'sky-triangle', 'pink-diamond'],
+        answer: 'sky-triangle'
+      }
+    ];
+
+    function setSymmetryAxis(axis) {
+      appState.symmetry.axis = axis;
+      appState.symmetry.unfolded = false;
+      renderSymmetryLab();
+      saveState();
+    }
+
+    function setSymmetryColor(color) {
+      appState.symmetry.color = color;
+      renderSymmetryLab();
+      saveState();
+    }
+
+    function isEditableCell(r, c) {
+      if (appState.symmetry.axis === 'vertical') return c < 3;
+      if (appState.symmetry.axis === 'horizontal') return r < 3;
+      return r < 3 && c < 3;
+    }
+
+    function toggleSymCell(r, c) {
+      if (!isEditableCell(r, c)) return;
+      const key = `${r}-${c}`;
+      if (appState.symmetry.cells[key]) {
+        delete appState.symmetry.cells[key];
+      } else {
+        appState.symmetry.cells[key] = appState.symmetry.color;
+      }
+      renderSymmetryLab();
+      saveState();
+    }
+
+    function toggleSymmetryUnfold() {
+      appState.symmetry.unfolded = !appState.symmetry.unfolded;
+      renderSymmetryLab();
+      saveState();
+    }
+
+    function clearSymmetryGrid() {
+      appState.symmetry.cells = {};
+      appState.symmetry.unfolded = false;
+      renderSymmetryLab();
+      saveState();
+    }
+
+    function getMirroredCellColor(r, c) {
+      const direct = appState.symmetry.cells[`${r}-${c}`];
+      if (direct) return direct;
+      if (!appState.symmetry.unfolded) return null;
+
+      if (appState.symmetry.axis === 'vertical') {
+        return appState.symmetry.cells[`${r}-${5 - c}`] || null;
+      }
+      if (appState.symmetry.axis === 'horizontal') {
+        return appState.symmetry.cells[`${5 - r}-${c}`] || null;
+      }
+      // both axes
+      const mr = r >= 3 ? 5 - r : r;
+      const mc = c >= 3 ? 5 - c : c;
+      return appState.symmetry.cells[`${mr}-${mc}`] || null;
+    }
+
+    function renderSymmetryLab() {
+      ['vertical', 'horizontal', 'both'].forEach(function(ax) {
+        const id = ax === 'vertical' ? 'sym-axis-v-btn' : (ax === 'horizontal' ? 'sym-axis-h-btn' : 'sym-axis-both-btn');
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle('active', appState.symmetry.axis === ax);
+      });
+
+      ['pink', 'grape', 'sky'].forEach(function(clr) {
+        const btn = document.getElementById(`sym-color-${clr}`);
+        if (btn) btn.classList.toggle('active', appState.symmetry.color === clr);
+      });
+
+      const grid = document.getElementById('sym-grid');
+      if (grid) {
+        let html = '';
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 6; c++) {
+            const editable = isEditableCell(r, c);
+            const cellColor = getMirroredCellColor(r, c);
+            const classes = ['sym-cell'];
+            if (!editable && !appState.symmetry.unfolded) classes.push('locked');
+            if (cellColor) classes.push(`filled-${cellColor}`);
+            if ((appState.symmetry.axis === 'vertical' || appState.symmetry.axis === 'both') && c === 2) {
+              classes.push('axis-v-right');
+            }
+            if ((appState.symmetry.axis === 'horizontal' || appState.symmetry.axis === 'both') && r === 2) {
+              classes.push('axis-h-bottom');
+            }
+            const dis = editable ? '' : 'disabled';
+            html += `<button type="button" class="${classes.join(' ')}" ${dis} aria-label="خانه ردیف ${toFa(r + 1)} ستون ${toFa(c + 1)}" onclick="toggleSymCell(${r},${c})">${cellColor ? '✦' : ''}</button>`;
+          }
+        }
+        grid.innerHTML = html;
+      }
+
+      const statusBadge = document.getElementById('sym-status-badge');
+      const unfoldBtn = document.getElementById('sym-unfold-btn');
+      if (statusBadge) {
+        statusBadge.textContent = appState.symmetry.unfolded
+          ? `کاغذ باز شد! تقارن دو طرف خط تا را ببین`
+          : `حالت تاشده — فقط بخش روشن را رنگ کن`;
+      }
+      if (unfoldBtn) {
+        unfoldBtn.innerHTML = appState.symmetry.unfolded
+          ? `<i data-lucide="minimize-2" width="18" height="18"></i><span>دوباره تا بزن</span>`
+          : `<i data-lucide="sparkles" width="18" height="18"></i><span>باز کردن کاغذ و دیدن تقارن</span>`;
+      }
+
+      renderSymmetryTest();
+      renderPatternChallenge();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderSymmetryTest() {
+      const idx = appState.symmetry.testIdx % SYM_TESTS.length;
+      const t = SYM_TESTS[idx];
+      const badge = document.getElementById('sym-test-badge');
+      const q = document.getElementById('sym-test-question');
+      const svg = document.getElementById('sym-test-svg');
+      if (badge) badge.textContent = `شکل ${toFa(idx + 1)} از ${toFa(SYM_TESTS.length)}`;
+      if (q) q.textContent = t.question;
+      if (svg) svg.innerHTML = t.svg;
+    }
+
+    function answerSymmetryTest(choice) {
+      const idx = appState.symmetry.testIdx % SYM_TESTS.length;
+      const t = SYM_TESTS[idx];
+      const fb = document.getElementById('sym-test-feedback');
+      if (!fb) return;
+      if (choice === t.isSym) {
+        fb.className = 'feedback-box feedback-success';
+        fb.innerHTML = `<span>آفرین! کاملاً درست گفتی (${t.name}).</span>`;
+      } else {
+        fb.className = 'feedback-box feedback-error';
+        fb.innerHTML = `<span>دقت کن! اگر روی خط نقطه‌چین تا بزنیم، ${t.isSym ? 'دو طرف دقیقاً روی هم می‌افتند.' : 'دو طرف روی هم منطبق نمی‌شوند!'}</span>`;
+      }
+    }
+
+    function nextSymmetryTest() {
+      appState.symmetry.testIdx = (appState.symmetry.testIdx + 1) % SYM_TESTS.length;
+      const fb = document.getElementById('sym-test-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-neutral';
+        fb.innerHTML = `<span>حدس بزن اگر روی خط نقطه‌چین تا بزنیم دو طرف روی هم می‌افتند یا نه!</span>`;
+      }
+      renderSymmetryTest();
+      saveState();
+    }
+
+    function getPatternSvg(token) {
+      const svgs = {
+        'pink-circle': `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="var(--primary)"></circle></svg>`,
+        'grape-square': `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="5" width="26" height="26" rx="6" fill="var(--secondary)"></rect></svg>`,
+        'sky-triangle': `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,4 32,31 4,31" fill="var(--tertiary)"></polygon></svg>`,
+        'pink-diamond': `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,3 33,18 18,33 3,18" fill="var(--primary)"></polygon></svg>`,
+        'sky-star': `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,3 22,13 33,13 24,20 27,31 18,24 9,31 12,20 3,13 14,13" fill="var(--tertiary)"></polygon></svg>`
+      };
+      return svgs[token] || '';
+    }
+
+    function renderPatternChallenge() {
+      const idx = appState.symmetry.patternIdx % PATTERN_CHALLENGES.length;
+      const ch = PATTERN_CHALLENGES[idx];
+      const badge = document.getElementById('pattern-badge');
+      const prompt = document.getElementById('pattern-prompt');
+      const strip = document.getElementById('pattern-strip');
+      const choices = document.getElementById('pattern-choices');
+
+      if (badge) badge.textContent = `الگوی ${toFa(idx + 1)} از ${toFa(PATTERN_CHALLENGES.length)}`;
+      if (prompt) prompt.textContent = ch.prompt;
+
+      if (strip) {
+        let sHtml = '';
+        ch.seq.forEach(function(tok) {
+          if (tok === null) {
+            sHtml += `<div class="pattern-slot">؟</div>`;
+          } else {
+            sHtml += `<div class="pattern-tile">${getPatternSvg(tok)}</div>`;
+          }
+        });
+        strip.innerHTML = sHtml;
+      }
+
+      if (choices) {
+        let cHtml = '';
+        ch.choices.forEach(function(tok) {
+          cHtml += `<button type="button" class="chip" style="padding: var(--space-sm);" aria-label="انتخاب گزینه الگو" onclick="pickPatternChoice('${tok}')">${getPatternSvg(tok)}</button>`;
+        });
+        choices.innerHTML = cHtml;
+      }
+    }
+
+    function pickPatternChoice(tok) {
+      const idx = appState.symmetry.patternIdx % PATTERN_CHALLENGES.length;
+      const ch = PATTERN_CHALLENGES[idx];
+      const fb = document.getElementById('pattern-feedback');
+      const stripEl = document.getElementById('pattern-strip');
+      const slot = stripEl ? stripEl.querySelector('.pattern-slot') : null;
+
+      if (tok === ch.answer) {
+        awardChallenge(ch.id);
+        if (slot) {
+          slot.innerHTML = getPatternSvg(tok);
+          slot.style.background = 'var(--positive-container)';
+          slot.style.borderColor = 'var(--positive)';
+        }
+        if (fb) {
+          fb.className = 'feedback-box feedback-success';
+          fb.innerHTML = `<span>آفرین! الگو را کاملاً درست کامل کردی و یک ستاره گرفتی!</span>`;
+        }
+      } else {
+        if (fb) {
+          fb.className = 'feedback-box feedback-error';
+          fb.innerHTML = `<span>دوباره ترتیب شکل‌ها و رنگ‌ها را از اول بخوان!</span>`;
+        }
+      }
+    }
+
+    function nextPatternChallenge() {
+      appState.symmetry.patternIdx = (appState.symmetry.patternIdx + 1) % PATTERN_CHALLENGES.length;
+      const fb = document.getElementById('pattern-feedback');
+      if (fb) {
+        fb.className = 'feedback-box feedback-neutral';
+        fb.innerHTML = `<span>الگوی جدید آماده است! کدام شکل جای خالی می‌نشیند؟</span>`;
+      }
+      renderPatternChallenge();
+      saveState();
+    }
+
+    /* ================================================================
+       INIT & LIFECYCLE
+    ================================================================ */
+    function renderAll() {
+      switchTab(appState.activeTab || 'fractions');
+      renderFractionLab();
+      renderDiagonalWorkbench();
+      renderSymmetryLab();
+      updateStarsUI();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.completedChallenges)) appState.completedChallenges = saved.completedChallenges;
+            if (saved.fractions) Object.assign(appState.fractions, saved.fractions);
+            if (saved.diagonals) Object.assign(appState.diagonals, saved.diagonals);
+            if (saved.symmetry) Object.assign(appState.symmetry, saved.symmetry);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to initial state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
